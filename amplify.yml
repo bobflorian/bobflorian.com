@@ -1,9 +1,21 @@
-version: 0.1
+version: 1
 frontend:
   phases:
+    preBuild:
+      commands:
+        # Pin Hugo and Dart Sass (the theme's SCSS is compiled with Dart Sass)
+        - export HUGO_VERSION=0.172.4 DART_SASS_VERSION=2.2.0
+        - mkdir -p "$HOME/.local/bin" /tmp/dl
+        - curl -fsSL -o /tmp/dl/hugo.tar.gz "https://github.com/gohugoio/hugo/releases/download/v${HUGO_VERSION}/hugo_${HUGO_VERSION}_linux-amd64.tar.gz"
+        - echo "e7a5c3373338eea0dad89f13a612ea2885cf60b25d72f33ce772f4a6f9a82a14  /tmp/dl/hugo.tar.gz" | sha256sum -c -
+        - tar -xzf /tmp/dl/hugo.tar.gz -C "$HOME/.local/bin" hugo
+        - curl -fsSL -o /tmp/dl/sass.tar.gz "https://github.com/sass/dart-sass/releases/download/${DART_SASS_VERSION}/dart-sass-${DART_SASS_VERSION}-linux-x64.tar.gz"
+        - echo "6e9b1ab103672d78b90bcd5e3bf7cf3c30ba8cc934764a6d0d50d4fc446432d3  /tmp/dl/sass.tar.gz" | sha256sum -c -
+        - tar -xzf /tmp/dl/sass.tar.gz -C "$HOME/.local"
+        - git submodule update --init --recursive
     build:
       commands:
-        - hugo
+        - export PATH="$HOME/.local/bin:$HOME/.local/dart-sass:$PATH" && hugo version && hugo --gc --minify
   artifacts:
     baseDirectory: public
     files:
@@ -13,11 +25,15 @@ frontend:
   customHeaders:
   - pattern: '**/*'
     headers:
+      - key: 'Strict-Transport-Security'
+        value: 'max-age=31536000; includeSubDomains'
+      - key: 'Content-Security-Policy'
+        value: "default-src 'self'; script-src 'self' 'unsafe-inline' https://code.jquery.com https://cdnjs.cloudflare.com https://*.disqus.com https://*.disquscdn.com; style-src 'self' 'unsafe-inline' https://*.disquscdn.com; img-src 'self' data: https://static.bobflorian.com https://*.disqus.com https://*.disquscdn.com; font-src 'self' data:; connect-src 'self' https://*.disqus.com; frame-src https://disqus.com https://*.disqus.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'; upgrade-insecure-requests; report-uri https://6f84f0af2098de6dec0a9f3212ba712c.report-uri.com/r/d/csp/enforce; report-to default"
       - key: 'X-Frame-Options'
         value: 'SAMEORIGIN'
-      - key: 'X-XSS-Protection'
-        value: '1; mode=block'
       - key: 'X-Content-Type-Options'
         value: 'nosniff'
+      - key: 'Referrer-Policy'
+        value: 'strict-origin-when-cross-origin'
       - key: 'Report-To'
-        value: '{"group":"default","max_age":31536000,"endpoints":[{"url":"https://6f84f0af2098de6dec0a9f3212ba712c.report-uri.com/a/d/g"}],"include_subdomains":true}' 
+        value: '{"group":"default","max_age":31536000,"endpoints":[{"url":"https://6f84f0af2098de6dec0a9f3212ba712c.report-uri.com/a/d/g"}],"include_subdomains":true}'
