@@ -1,15 +1,15 @@
---- 
-title: "Florian Thailand Adventure" 
-date: 2019-12-20T00:00:00-06:00 
-draft: false 
+---
+title: "Florian Thailand Adventure"
+date: 2019-12-20T00:00:00-06:00
+draft: false
 toc: true
-tags: 
-  - travel 
-  - vacation 
-  - thailand 
-  - 2019 
-  - 2020 
---- 
+tags:
+  - travel
+  - vacation
+  - thailand
+  - 2019
+  - 2020
+---
 
 <figure>
   <img class="lg-object lg-image" src="https://static.bobflorian.com/thailand/day4/6.jpg">

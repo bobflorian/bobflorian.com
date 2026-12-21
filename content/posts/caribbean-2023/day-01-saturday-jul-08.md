@@ -5,7 +5,7 @@ draft: true
 tags:
   - travel
   - vacation
-  - carribean
+  - caribbean
   - 2023
 ---
 

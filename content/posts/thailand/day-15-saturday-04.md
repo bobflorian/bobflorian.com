@@ -2,7 +2,7 @@
 title: "Thailand - Day 15 - Saturday"
 date: 2020-01-04T00:00:00-06:00
 draft: false
-tags: 
+tags:
   - vacation
   - thailand
   - 2019

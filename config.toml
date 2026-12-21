@@ -1,25 +1,30 @@
 baseURL = "https://www.bobflorian.com/"
-languageCode = "en-us"
+locale = "en-US"
 defaultContentLanguage = "en"
 title = "Bob Florian"
 theme = "hermit"
 # enableGitInfo = true
-pygmentsCodefences  = true
-pygmentsUseClasses  = true
 
 rssLimit = 10  # Maximum number of items in the RSS feed.
 copyright = "This work is licensed under a Creative Commons Attribution-NonCommercial 4.0 International License." # This message is only used by the RSS template.
 enableEmoji = true  # Shorthand emojis in content files - https://gohugo.io/functions/emojify/
-disqusShortname = "bobflorian"
 
-[author]
-  name = "Bob Florian"
+[services.disqus]
+  shortname = "bobflorian"
+
+[markup]
+  [markup.goldmark.renderer]
+    unsafe = true  # posts embed <script> blocks for the photo galleries
+  [markup.highlight]
+    codeFences = true
+    noClasses = false
 
 [taxonomies]
-  tag = "travel, food, tech"
+  tag = "tags"
   # Categories are disabled by default.
 
 [params]
+  authorName = "Bob Florian"  # replaces the removed top-level [author] (.Site.Author)
   dateform        = "Jan 2, 2006"
   dateformShort   = "Jan 2"
   dateformNum     = "2006-01-02"
