@@ -1,0 +1,19 @@
+# Netlify deploy previews. Mirrors the pinned build in amplify.yml
+# (Amplify is the live host): Hugo 0.172.4 and Dart Sass 2.2.0, checksum-verified.
+[build]
+  publish = "public"
+  command = """
+    set -e
+    HUGO_VERSION=0.172.4
+    DART_SASS_VERSION=2.2.0
+    mkdir -p "$HOME/.local/bin" /tmp/dl
+    curl -fsSL -o /tmp/dl/hugo.tar.gz "https://github.com/gohugoio/hugo/releases/download/v${HUGO_VERSION}/hugo_${HUGO_VERSION}_linux-amd64.tar.gz"
+    echo "e7a5c3373338eea0dad89f13a612ea2885cf60b25d72f33ce772f4a6f9a82a14  /tmp/dl/hugo.tar.gz" | sha256sum -c -
+    tar -xzf /tmp/dl/hugo.tar.gz -C "$HOME/.local/bin" hugo
+    curl -fsSL -o /tmp/dl/sass.tar.gz "https://github.com/sass/dart-sass/releases/download/${DART_SASS_VERSION}/dart-sass-${DART_SASS_VERSION}-linux-x64.tar.gz"
+    echo "6e9b1ab103672d78b90bcd5e3bf7cf3c30ba8cc934764a6d0d50d4fc446432d3  /tmp/dl/sass.tar.gz" | sha256sum -c -
+    tar -xzf /tmp/dl/sass.tar.gz -C "$HOME/.local"
+    export PATH="$HOME/.local/bin:$HOME/.local/dart-sass:$PATH"
+    hugo version
+    hugo --gc --minify ${DEPLOY_PRIME_URL:+--baseURL "$DEPLOY_PRIME_URL/"}
+  """
